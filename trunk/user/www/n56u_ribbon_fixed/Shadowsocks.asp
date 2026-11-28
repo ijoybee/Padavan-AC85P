@@ -1243,8 +1243,8 @@ setTimeout('document.getElementById("btn_ctime").style.display="none";',1000);
 				
 				
 				if (queryParam.type == "ws" || queryParam.type == "httpupgrade") {
-					document.getElementById('v2_ws_host').value = queryParam.host;
-					document.getElementById('v2_ws_path').value =  queryParam.path;
+					document.getElementById('v2_ws_host').value = queryParam.host || "";
+					document.getElementById('v2_ws_path').value = queryParam.path || "/";
 				}
 				if (queryParam.type == "h2") {
 					document.getElementById('v2_h2_host').value = queryParam.host;
