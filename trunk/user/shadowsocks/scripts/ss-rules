@@ -9,7 +9,7 @@
 #
 modprobe xt_TPROXY
 modprobe xt_set
-TAG="_SS_SPEC_"   # comment tag
+TAG="SS_SPEC_"   # comment tag
 ipt_n="iptables -t nat"  # alias of iptables
 ipt_m="iptables -t mangle"  # alias of iptables
 FWI=/tmp/shadowsocks_iptables.save  # firewall include file
@@ -58,7 +58,8 @@ flush_r() {
 	flush_iptables() {
 		ipt="iptables -t $1"
 		DAT=$(iptables-save -t $1)
-		eval $(echo "$DAT" | grep "$TAG" | sed -e 's/^-A/$ipt -D/' -e 's/$/;/')
+		#eval $(echo "$DAT" | grep "$TAG" | sed -e 's/^-A/$ipt -D/' -e 's/$/;/')
+		eval $(echo "$DAT" | grep '^-A ' | grep "$TAG" | sed -e 's/^-A/$ipt -D/' -e 's/$/;/')
 		for chain in $(echo "$DAT" | awk '/^:SS_SPEC/{print $1}'); do
 			$ipt -F ${chain:1} 2>/dev/null && $ipt -X ${chain:1}
 		done
@@ -74,6 +75,7 @@ flush_r() {
 	ipset -X china 2>/dev/null
 	ipset -X fplan 2>/dev/null
 	ipset -X gmlan 2>/dev/null
+	ipset -X gfwlist 2>/dev/null
 	ipset -X oversea 2>/dev/null
 	ipset -X blacklist 2>/dev/null
 	ipset -X whitelist 2>/dev/null
@@ -85,6 +87,7 @@ ipset_r() {
     mkdir -p /tmp/dnsmasq.dom
 	ipset -N china hash:net 2>/dev/null
 	ipset -N gmlan hash:net 2>/dev/null
+	ipset -N gfwlist hash:net 2>/dev/null
 	for ip in $LAN_GM_IP; do ipset -! add gmlan $ip; done
 	$ipt_n -N SS_SPEC_WAN_AC
 	$ipt_n -I SS_SPEC_WAN_AC -p tcp ! --dport 53 -d $server -j RETURN
@@ -185,7 +188,6 @@ fw_rule() {
 ac_rule() {
 	if [ -n "$OUTPUT" ]; then
 		$ipt_n -N SS_SPEC_WAN_DG
-		$ipt_n -A SS_SPEC_WAN_DG -m set --match-set ss_spec_dst_sp dst -j RETURN
 		$ipt_n -A SS_SPEC_WAN_DG -p tcp -j $OUTPUT
 		$ipt_n -I OUTPUT 1 -p tcp -j SS_SPEC_WAN_DG
 		$ipt_n -I PREROUTING $(($SSNU+1)) -j SS_SPEC_WAN_DG
