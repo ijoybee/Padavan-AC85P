@@ -54,7 +54,7 @@ local xray = {
 								id = server.vmess_id,
 								flow = server.flow,
 								level = tonumber(server.alter_id),
-								encryption = server.security
+								encryption = (server.security and server.security ~= "" and server.security ~= "zero") and server.security or "none"
 							}
 						}
 					}
@@ -68,7 +68,6 @@ local xray = {
 				tlsSettings = (server.tls == '1') and 
 				{
 					show = false,
-					allowInsecure = (server.insecure ~= "0") and true or false,
 					fingerprint = server.tls_fp, 
 					serverName=server.tls_host
 				} or nil,
@@ -107,17 +106,13 @@ local xray = {
 						type = server.kcp_guise
 					}
 				} or nil,
-				wsSettings = (server.transport == "ws") and (server.ws_path ~= nil or server.ws_host ~= nil) and {
-					path = server.ws_path,
-					headers = (server.ws_host ~= nil) and {
-						Host = server.ws_host
-					} or nil,
+				wsSettings = (server.transport == "ws") and {
+    				path = server.ws_path,
+    				host = server.ws_host
 				} or nil,
-				httpupgrade = (server.transport == "httpupgrade") and (server.ws_path ~= nil or server.ws_host ~= nil) and {
-					path = server.ws_path,
-					headers = (server.ws_host ~= nil) and {
-						Host = server.ws_host
-					} or nil,
+				httpupgradeSettings = (server.transport == "httpupgrade") and {
+    				path = server.ws_path,
+   	 				host = server.ws_host
 				} or nil,
 				httpSettings = (server.transport == "h2") and (server.tls == '1') and {
 					path = server.h2_path,
