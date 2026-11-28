@@ -825,7 +825,7 @@ setTimeout('document.getElementById("btn_ctime").style.display="none";',1000);
 					document.getElementById("v2_downlink_capacity").value = getProperty(ss, 'downlink_capacity', '');
 					document.getElementById("v2_read_buffer_size").value = getProperty(ss, 'read_buffer_size', '');
 					document.getElementById("v2_write_buffer_size").value = getProperty(ss, 'write_buffer_size', '');
-				} else if (transport == "ws") {
+				} else if (transport == "ws" || transport == "httpupgrade") {
 					document.getElementById("v2_ws_host").value = getProperty(ss, 'ws_host', '');
 					document.getElementById("v2_ws_path").value = getProperty(ss, 'ws_path', '');
 				} else if (transport == "h2") {
@@ -1242,7 +1242,7 @@ setTimeout('document.getElementById("btn_ctime").style.display="none";',1000);
 				document.getElementById('v2_transport').dispatchEvent(event);
 				
 				
-				if (queryParam.type == "ws") {
+				if (queryParam.type == "ws" || queryParam.type == "httpupgrade") {
 					document.getElementById('v2_ws_host').value = queryParam.host;
 					document.getElementById('v2_ws_path').value =  queryParam.path;
 				}
