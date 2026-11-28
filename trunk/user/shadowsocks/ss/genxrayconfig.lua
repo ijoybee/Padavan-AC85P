@@ -62,6 +62,7 @@ local xray = {
 			},
 			-- 底层传输配置
 			streamSettings = {
+				sockopt = { mark = 256 },
 				network = server.transport,
 				security = (server.tls == '1') and "tls" or ((server.tls == '2') and "reality" or "none"),
 				tlsSettings = (server.tls == '1') and 
