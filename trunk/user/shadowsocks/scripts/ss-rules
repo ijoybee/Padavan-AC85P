@@ -187,6 +187,7 @@ fw_rule() {
 ac_rule() {
 	if [ -n "$OUTPUT" ]; then
 		$ipt_n -N SS_SPEC_WAN_DG
+		$ipt_n -A SS_SPEC_WAN_DG -m mark --mark 0x100/0x100 -j RETURN || return 1
 		$ipt_n -A SS_SPEC_WAN_DG -p tcp -j $OUTPUT
 		$ipt_n -I OUTPUT 1 -p tcp -j SS_SPEC_WAN_DG
 		$ipt_n -I PREROUTING $(($SSNU+1)) -j SS_SPEC_WAN_DG
