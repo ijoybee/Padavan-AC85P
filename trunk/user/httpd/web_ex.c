@@ -2078,7 +2078,7 @@ applydb_cgi(webs_t wp, char *urlPrefix, char *webDir, int arg,
 			else if(strcmp(dbval,useddlink) == 0)
 				doSystem("/usr/bin/update_dlink.sh %s", "reset");
 			else
-				doSystem("dbus set %s='%s'", dbvar, dbval);
+				dbclient_bulk(&client,"set",dbvar,strlen(dbvar),dbval,strlen(dbval);
 		}
 	}
 	} else {
@@ -2118,7 +2118,7 @@ applydb_cgi(webs_t wp, char *urlPrefix, char *webDir, int arg,
 			else if(strcmp(dbval,useddlink) == 0)
 				doSystem("/usr/bin/update_dlink.sh %s", "reset");
 			else
-				doSystem("dbus set %s='%s'", dbvar, dbval);
+				dbclient_bulk(&client,"set",dbvar,strlen(dbvar),dbval,strlen(dbval);
 		}
 	}
 	}
