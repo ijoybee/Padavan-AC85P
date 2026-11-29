@@ -12,4 +12,5 @@ num=1
 fi
 num=`expr $num + 1`
 done < /tmp/dlinkping.txt
+wait
 logger -t "SS" "已ping完所有节点,延迟和丢包率仅供参考,实际以连接速度为准！"
