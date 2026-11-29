@@ -565,7 +565,7 @@ end
 		old = cjson.decode(old)
 				if old.grouphashkey or old.hashkey then -- 没有 hash 的不参与删除
 					if not nodeResult[old.grouphashkey] or not nodeResult[old.grouphashkey][old.hashkey] then
-						io.popen("dbus remove ssconf_basic_json_" ..i)
+						io.popen("dbus remove ssconf_basic_json_" ..line)
 						del = del + 1
 					else
 						local dat = nodeResult[old.grouphashkey][old.hashkey]
