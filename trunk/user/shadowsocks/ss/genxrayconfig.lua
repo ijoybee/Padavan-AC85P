@@ -6,6 +6,15 @@ local socks_port = arg[4] or "0"
 local ssrindext = io.popen("dbus get ssconf_basic_json_" .. server_section)
 local servertmp = ssrindext:read("*all")
 local server = cjson.decode(servertmp)
+-- 判断是否为 SS2022 节点
+local ss2022_methods = {
+    ["2022-blake3-aes-128-gcm"] = true,
+    ["2022-blake3-aes-256-gcm"] = true,
+    ["2022-blake3-chacha20-poly1305"] = true
+}
+
+local is_ss2022 = server.type == "ss"
+    and ss2022_methods[server.encrypt_method_ss]
 local xray = {
 	log = {
 		-- error = "/var/ssrplus.log",
@@ -143,4 +152,23 @@ local xray = {
 	}
 }
 
+if is_ss2022 then
+    xray.outbounds[1] = {
+        protocol = "shadowsocks",
+        settings = {
+            servers = {
+                {
+                    address = server.server,
+                    port = tonumber(server.server_port),
+                    method = server.encrypt_method_ss,
+                    password = server.password
+                }
+            }
+        },
+        streamSettings = {
+            sockopt = { mark = 256 }
+        },
+        tag = "proxy"
+    }
+end
 print(cjson.encode(xray))
