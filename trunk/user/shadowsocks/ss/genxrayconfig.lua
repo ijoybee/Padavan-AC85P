@@ -143,4 +143,37 @@ local xray = {
 	}
 }
 
+local method = server.encrypt_method_ss
+
+if server.type == "ss" and (
+    method == "2022-blake3-aes-128-gcm" or
+    method == "2022-blake3-aes-256-gcm" or
+    method == "2022-blake3-chacha20-poly1305"
+) then
+    xray.outbounds[1] = {
+        protocol = "shadowsocks",
+        settings = {
+            servers = {{
+                address = server.server,
+                port = tonumber(server.server_port),
+                method = method,
+                password = server.password
+            }}
+        },
+        streamSettings = {
+            sockopt = { mark = 256 }
+        },
+        tag = "proxy"
+    }
+
+    if proto == "udp" and xray.inbounds[1] then
+        xray.inbounds[1].streamSettings = {
+            sockopt = { tproxy = "tproxy" }
+        }
+    end
+
+    if local_port == "0" and xray.inbounds[2] then
+        xray.inbounds = { xray.inbounds[2] }
+    end
+end
 print(cjson.encode(xray))
